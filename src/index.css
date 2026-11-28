@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* Lenis (src/hooks/useLenis.js) drives smooth scroll; scroll-padding-top
+       is the fallback for anchor jumps it doesn't intercept (reduced motion,
+       no-JS) so the fixed header never covers the target section. */
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    @apply bg-graphite-950 text-mist-100 antialiased;
+    font-family: 'Manrope', system-ui, sans-serif;
+    text-underline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: theme('colors.cobalt.600');
+    color: theme('colors.mist.50');
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: theme('colors.graphite.950');
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: theme('colors.graphite.700');
+    border-radius: 999px;
+    border: 2px solid theme('colors.graphite.950');
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.cobalt.700');
+  }
+
+  * {
+    scrollbar-color: theme('colors.graphite.700') theme('colors.graphite.950');
+    scrollbar-width: thin;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.cobalt.400');
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Lenis recommended reset: avoid double-smoothing against native
+     scroll-behavior and let it own the scroll container's height. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .font-feature-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
