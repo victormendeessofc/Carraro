@@ -43,10 +43,15 @@ function HexRing({ position, delay, intro, reduce }) {
   )
 }
 
-function HexCeiling({ y, intro, reduce }) {
+function HexCeiling({ y, intro, reduce, wide }) {
   return (
     // Inclinado na direção da câmera para ler como o teto visto de baixo, como na foto da oficina.
-    <group position={[1.3, y, -2.6]} rotation={[0.62, 0, 0]} scale={0.72}>
+    // No desktop fica à direita (sobre o carro); no celular, menor e centralizado.
+    <group
+      position={wide ? [1.3, y, -2.6] : [0.1, y - 0.85, -2.6]}
+      rotation={[0.62, 0, 0]}
+      scale={wide ? 0.72 : 0.55}
+    >
       {hexCells.map(([x, z], i) => (
         <HexRing key={i} position={[x, 0, z]} delay={0.35 + i * 0.11} intro={intro} reduce={reduce} />
       ))}
@@ -142,7 +147,7 @@ function CameraRig({ scroll, pointer, intro, reduce, wide }) {
     // tablet, sem passar de ~50% da altura.
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     const aspect = size.width / Math.max(1, size.height)
-    const dW = CAR_W / ((wide ? 0.5 : 0.88) * 2 * t * aspect)
+    const dW = CAR_W / ((wide ? 0.5 : 0.82) * 2 * t * aspect)
     const dH = CAR_H / ((wide ? 0.34 : 0.5) * 2 * t)
     const base = Math.max(dW, dH, 4.2)
     // No desktop o carro fica deslocado para a direita, a 20% da largura visível do centro.
@@ -193,16 +198,17 @@ export default function CarScene({ reduce, active, scroll, wide, onReady }) {
       frameloop={active ? 'always' : 'never'}
       dpr={wide ? [1, 1.75] : [1, 1.5]}
       camera={{ position: [wide ? -1.75 : 0, 1.5, 10.2], fov: wide ? 32 : 38, near: 0.1, far: 60 }}
-      gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
+      gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping
         gl.toneMappingExposure = 1.05
-        gl.setClearColor('#08090b')
+        // Transparente: no celular a cena fica sem fundo e sem piso, sem emenda com a página.
+        gl.setClearColor(0x000000, 0)
       }}
       aria-hidden
     >
-      <color attach="background" args={['#08090b']} />
-      <fog attach="fog" args={['#08090b', 12, 26]} />
+      {wide && <color attach="background" args={['#08090b']} />}
+      {wide && <fog attach="fog" args={['#08090b', 12, 26]} />}
       <Clock intro={intro} reduce={reduce} started={started} />
       <CameraRig scroll={scroll} pointer={pointer} intro={intro} reduce={reduce} wide={wide} />
 
@@ -217,7 +223,7 @@ export default function CarScene({ reduce, active, scroll, wide, onReady }) {
         <Ready onReady={handleReady} />
       </Suspense>
 
-      {wide && <HexCeiling y={2.75} intro={intro} reduce={reduce} />}
+      <HexCeiling y={2.75} intro={intro} reduce={reduce} wide={wide} />
 
       {wide ? (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.001, 0]}>
@@ -235,13 +241,16 @@ export default function CarScene({ reduce, active, scroll, wide, onReady }) {
             metalness={0.6}
           />
         </mesh>
-      ) : (
-        <mesh rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[200, 200]} />
-          <meshBasicMaterial color="#08090b" toneMapped={false} />
-        </mesh>
-      )}
-      <ContactShadows position={[0, 0.01, 0]} opacity={0.75} scale={10} blur={2.4} far={2} resolution={512} frames={1} />
+      ) : null}
+      {/* Sombra de contato atualizada a cada quadro, porque o carro gira. */}
+      <ContactShadows
+        position={[0, 0.01, 0]}
+        opacity={wide ? 0.75 : 0.85}
+        scale={10}
+        blur={2.4}
+        far={2}
+        resolution={wide ? 512 : 256}
+      />
 
       {/* Reflexos da pintura: o mesmo teto de hexágonos, mais faixas laterais de estúdio. */}
       <Environment resolution={256} frames={1}>

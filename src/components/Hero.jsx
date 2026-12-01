@@ -105,7 +105,16 @@ export default function Hero() {
       className="relative overflow-hidden bg-graphite-950 lg:flex lg:min-h-[100svh] lg:items-center"
     >
       {/* Palco do carro: no celular ocupa o topo; no desktop, a tela toda atrás do texto. */}
-      <div className="relative h-[48svh] min-h-[300px] sm:h-[56svh] lg:absolute lg:inset-0 lg:h-auto">
+      <div className="relative h-[36svh] min-h-[250px] sm:h-[52svh] lg:absolute lg:inset-0 lg:h-auto">
+        {/* Celular: foco de luz no chão sob o carro, como num showroom (a cena é transparente). */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-[6%] h-[45%] lg:hidden"
+          style={{
+            background:
+              'radial-gradient(ellipse 55% 40% at 50% 70%, rgba(134,211,247,0.16), rgba(134,211,247,0.05) 45%, transparent 75%)',
+          }}
+        />
         {gl ? (
           <SceneBoundary fallback={<PhotoFallback />}>
             <Suspense fallback={null}>
@@ -128,7 +137,7 @@ export default function Hero() {
           <PhotoFallback />
         )}
         {/* Leitura do texto: escurece a esquerda no desktop e a base no celular. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-graphite-950 to-transparent lg:inset-y-0 lg:left-0 lg:right-auto lg:h-auto lg:w-[55%] lg:bg-gradient-to-r" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-graphite-950 to-transparent lg:inset-y-0 lg:left-0 lg:right-auto lg:h-auto lg:w-[55%] lg:bg-gradient-to-r" />
       </div>
 
       <div className="relative mx-auto grid w-full max-w-7xl px-6 pb-14 lg:grid-cols-12 lg:px-10 lg:pb-16 lg:pt-28">
@@ -148,8 +157,14 @@ export default function Hero() {
             style={{ '--d': '90ms' }}
             className="mt-5 max-w-xl text-base leading-relaxed text-mist-300 lg:mt-7 lg:text-lg"
           >
-            Película, PPF, polimento e vitrificação com o rigor de quem entende que
-            cada detalhe importa. Estética automotiva de alto padrão em Belo Horizonte.
+            <span className="sm:hidden">
+              Película, PPF, polimento e vitrificação com rigor de alto padrão em Belo
+              Horizonte.
+            </span>
+            <span className="hidden sm:inline">
+              Película, PPF, polimento e vitrificação com o rigor de quem entende que
+              cada detalhe importa. Estética automotiva de alto padrão em Belo Horizonte.
+            </span>
           </p>
 
           <div data-enter style={{ '--d': '180ms' }} className="mt-7 lg:mt-10">
@@ -189,25 +204,38 @@ export default function Hero() {
                 <ArrowDown className="h-4 w-4" strokeWidth={2.25} aria-hidden />
               </a>
             </div>
+
+            <a
+              href={business.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-[44px] items-center gap-2.5 text-sm text-mist-300 lg:hidden"
+            >
+              <span className="flex" aria-hidden>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-brand-500 text-brand-500" />
+                ))}
+              </span>
+              <span>
+                <span className="font-mono text-mist-50">{business.rating.value}</span> ·{' '}
+                {business.rating.count} avaliações no Google
+              </span>
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Nota do Google: canto inferior direito no desktop, pílula sobre o palco no celular. */}
+      {/* Nota do Google no desktop: cartão no canto inferior direito (no celular fica abaixo dos botões). */}
       <a
         href={business.mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
         data-enter
         style={{ '--d': '700ms' }}
-        className="absolute right-4 top-[calc(72px+0.75rem)] flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-graphite-950/85 px-3.5 text-xs text-mist-100 backdrop-blur transition-transform duration-200 ease-out hover:-translate-y-0.5 lg:bottom-12 lg:right-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:top-auto lg:gap-4 lg:rounded-2xl lg:bg-graphite-900/90 lg:px-5 lg:py-4"
+        className="absolute bottom-12 right-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] hidden items-center gap-4 rounded-2xl border border-white/10 bg-graphite-900/90 px-5 py-4 text-xs text-mist-100 backdrop-blur transition-transform duration-200 ease-out hover:-translate-y-0.5 lg:flex"
       >
-        <Star className="h-3.5 w-3.5 fill-brand-500 text-brand-500 lg:hidden" aria-hidden />
-        <span className="font-mono lg:text-3xl lg:font-medium lg:text-mist-50">
-          {business.rating.value}
-        </span>
-        <span className="text-mist-300 lg:hidden">· {business.rating.count} avaliações</span>
-        <span className="hidden lg:block">
+        <span className="font-mono text-3xl font-medium text-mist-50">{business.rating.value}</span>
+        <span className="block">
           <span className="flex" aria-hidden>
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} className="h-3.5 w-3.5 fill-brand-500 text-brand-500" />
