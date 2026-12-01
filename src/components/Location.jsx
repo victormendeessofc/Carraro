@@ -1,11 +1,16 @@
 import { MapPin, Clock, Navigation } from 'lucide-react'
 import { business, hours } from '../data/content'
+import useReveal from '../hooks/useReveal'
 
 const mapQuery = encodeURIComponent(
   `${business.address.street}, ${business.address.neighborhood}, ${business.address.city}, ${business.address.zip}`,
 )
 
 export default function Location() {
+  // O mapa do Google é pesado: só começa a carregar quando a seção está a ~1 tela de distância,
+  // para não disputar a internet com o carro do início da página.
+  const [mapRef, nearMap] = useReveal('900px 0px 900px 0px')
+
   return (
     <section id="localizacao" className="bg-graphite-900 py-24 lg:py-32">
       <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-12 lg:gap-8 lg:px-10">
@@ -50,14 +55,19 @@ export default function Location() {
           </a>
         </div>
 
-        <div className="min-h-[340px] overflow-hidden rounded-2xl border border-white/[0.08] lg:col-span-7 lg:min-h-[480px]">
-          <iframe
-            title="Localização da Carraro Centro Automotivo no Google Maps"
-            src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-            className="h-full min-h-[340px] w-full grayscale invert-[0.92] contrast-[0.9] lg:min-h-[480px]"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+        <div
+          ref={mapRef}
+          className="min-h-[340px] overflow-hidden rounded-2xl border border-white/[0.08] bg-graphite-850 lg:col-span-7 lg:min-h-[480px]"
+        >
+          {nearMap && (
+            <iframe
+              title="Localização da Carraro Centro Automotivo no Google Maps"
+              src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+              className="h-full min-h-[340px] w-full grayscale invert-[0.92] contrast-[0.9] lg:min-h-[480px]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          )}
         </div>
       </div>
     </section>

@@ -10,8 +10,11 @@ import {
 import * as THREE from 'three'
 
 // Modelo: "Mclaren P1 | www.vecarz.com" por vecarz (Sketchfab), licença CC BY 4.0.
-// O crédito aparece no rodapé (Footer.jsx). Arquivo comprimido para a web em public/models.
-export const MODEL_URL = '/models/carro.glb'
+// O crédito aparece no rodapé (Footer.jsx). Versão web em public/models: sem o interior
+// (os vidros ficam escuros, como insulfilm), texturas WebP de 512px e meshopt: 947 KB.
+// O nome leva versão porque o arquivo fica em cache permanente (vercel.json):
+// ao trocar o modelo, gere carro-v3.glb e atualize aqui e no preload do index.html.
+export const MODEL_URL = '/models/carro-v2.glb'
 
 // Teto de LED em colmeia, como o da oficina da Carraro (dois grupos de hexágonos).
 const HEX_R = 0.62
@@ -59,9 +62,11 @@ function HexCeiling({ y, intro, reduce, wide }) {
   )
 }
 
-function Car({ reduce, scroll, pointer, intro }) {
+function Car({ reduce, scroll, pointer }) {
   const { scene } = useGLTF(MODEL_URL, true, true)
   const turn = useRef()
+  // Idade do carro na cena: ele entra quando o arquivo termina de chegar, com o palco já aceso.
+  const age = useRef(0)
 
   // Centraliza no chão e ajusta o tamanho, qualquer que seja a escala do arquivo.
   const model = useMemo(() => {
@@ -95,6 +100,20 @@ function Car({ reduce, scroll, pointer, intro }) {
         m.clearcoat = 1
         m.clearcoatRoughness = 0.05
       }
+      // Vidros escuros e espelhados, como insulfilm: escondem que o modelo web não tem interior.
+      if (m.name === 'Windows_alpha' || m.name === 'Clear_Glass' || m.name === 'Windows') {
+        m.color = new THREE.Color('#05070a')
+        m.map = null
+        // Só os vidros que já eram translúcidos continuam transparentes (evita erro de ordem).
+        if (m.name !== 'Windows') {
+          m.transparent = true
+          m.opacity = 0.94
+        }
+        m.metalness = 0.3
+        m.roughness = 0.04
+        m.envMapIntensity = 2.6
+        m.needsUpdate = true
+      }
     })
     return root
   }, [scene])
@@ -106,9 +125,13 @@ function Car({ reduce, scroll, pointer, intro }) {
     turn.current.userData.base = (turn.current.userData.base ?? -0.55) + spin
     const target = turn.current.userData.base + scroll.current * Math.PI * 0.5 + pointer.current.x * 0.25
     turn.current.rotation.y = THREE.MathUtils.damp(turn.current.rotation.y, target, 4, dt)
-    // Entrada: o carro sobe de leve enquanto as luzes acendem.
-    const k = reduce ? 1 : THREE.MathUtils.clamp((intro.current - 0.2) / 1.4, 0, 1)
-    turn.current.position.y = -0.12 * (1 - (1 - k) ** 3)
+    // Entrada: assim que o arquivo chega, o carro sobe do piso e cresce um pouco (0,9s).
+    age.current += Math.min(dt, 0.05)
+    const k = reduce ? 1 : THREE.MathUtils.clamp(age.current / 0.9, 0, 1)
+    const e = 1 - (1 - k) ** 3
+    turn.current.position.y = -0.45 * (1 - e)
+    turn.current.scale.setScalar(0.94 + 0.06 * e)
+    turn.current.visible = reduce || age.current > 0.02
   })
 
   return (
@@ -164,12 +187,11 @@ function CameraRig({ scroll, pointer, intro, reduce, wide }) {
   return null
 }
 
-// O relógio da entrada só começa quando o carro terminou de carregar, para o visitante
-// ver as luzes acendendo em vez de perder a animação durante o download.
-function Clock({ intro, reduce, started }) {
+// Relógio da entrada: começa quando a cena aparece. As luzes do teto acendem enquanto o
+// carro ainda está chegando, então o palco nunca fica vazio esperando o download.
+function Clock({ intro, reduce }) {
   useFrame((_, dt) => {
-    if (reduce) intro.current = 10
-    else if (started.current) intro.current += Math.min(dt, 0.05)
+    intro.current = reduce ? 10 : intro.current + Math.min(dt, 0.05)
   })
   return null
 }
@@ -177,11 +199,7 @@ function Clock({ intro, reduce, started }) {
 export default function CarScene({ reduce, active, scroll, wide, onReady }) {
   const pointer = useRef({ x: 0, y: 0 })
   const intro = useRef(0)
-  const started = useRef(false)
-  const handleReady = useCallback(() => {
-    started.current = true
-    onReady?.()
-  }, [onReady])
+  const handleReady = useCallback(() => onReady?.(), [onReady])
 
   useEffect(() => {
     if (reduce) return undefined
@@ -196,7 +214,7 @@ export default function CarScene({ reduce, active, scroll, wide, onReady }) {
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={wide ? [1, 1.75] : [1, 1.5]}
+      dpr={[1, 1.5]}
       camera={{ position: [wide ? -1.75 : 0, 1.5, 10.2], fov: wide ? 32 : 38, near: 0.1, far: 60 }}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
       onCreated={({ gl }) => {
@@ -209,7 +227,7 @@ export default function CarScene({ reduce, active, scroll, wide, onReady }) {
     >
       {wide && <color attach="background" args={['#08090b']} />}
       {wide && <fog attach="fog" args={['#08090b', 12, 26]} />}
-      <Clock intro={intro} reduce={reduce} started={started} />
+      <Clock intro={intro} reduce={reduce} />
       <CameraRig scroll={scroll} pointer={pointer} intro={intro} reduce={reduce} wide={wide} />
 
       <ambientLight intensity={0.35} />
@@ -219,7 +237,7 @@ export default function CarScene({ reduce, active, scroll, wide, onReady }) {
       <LightSweep reduce={reduce} />
 
       <Suspense fallback={null}>
-        <Car reduce={reduce} scroll={scroll} pointer={pointer} intro={intro} />
+        <Car reduce={reduce} scroll={scroll} pointer={pointer} />
         <Ready onReady={handleReady} />
       </Suspense>
 
@@ -229,10 +247,10 @@ export default function CarScene({ reduce, active, scroll, wide, onReady }) {
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.001, 0]}>
           <planeGeometry args={[200, 200]} />
           <MeshReflectorMaterial
-            resolution={1024}
+            resolution={512}
             mixBlur={1}
             mixStrength={18}
-            blur={[400, 120]}
+            blur={[300, 100]}
             roughness={0.85}
             depthScale={1}
             minDepthThreshold={0.6}
@@ -249,7 +267,7 @@ export default function CarScene({ reduce, active, scroll, wide, onReady }) {
         scale={10}
         blur={2.4}
         far={2}
-        resolution={wide ? 512 : 256}
+        resolution={256}
       />
 
       {/* Reflexos da pintura: o mesmo teto de hexágonos, mais faixas laterais de estúdio. */}

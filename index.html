@@ -27,6 +27,9 @@
     <meta property="og:image" content="https://carraro-centro-automotivo.vercel.app/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- O carro 3D começa a baixar junto com a página, em vez de esperar o código da cena. -->
+    <link rel="preload" href="/models/carro-v2.glb" as="fetch" type="model/gltf-binary" crossorigin="anonymous" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

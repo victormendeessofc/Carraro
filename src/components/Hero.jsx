@@ -1,4 +1,4 @@
-import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { Star, MessageCircle, ArrowDown } from 'lucide-react'
 import { business, services, whatsappFor } from '../data/content'
@@ -52,12 +52,10 @@ export default function Hero() {
   const sectionRef = useRef(null)
   const scroll = useRef(0)
   const [active, setActive] = useState(true)
-  const [ready, setReady] = useState(false)
   const [wide, setWide] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true,
   )
   const [gl] = useState(() => (typeof window !== 'undefined' ? hasWebGL() : false))
-  const onReady = useCallback(() => setReady(true), [])
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1024px)')
@@ -118,17 +116,14 @@ export default function Hero() {
         {gl ? (
           <SceneBoundary fallback={<PhotoFallback />}>
             <Suspense fallback={null}>
-              <div
-                className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${
-                  ready ? 'opacity-100' : 'opacity-0'
-                }`}
-              >
+              {/* A cena aparece assim que o código 3D chega: o teto acende e o carro entra
+                  quando o arquivo dele termina de baixar (pré-carregado no index.html). */}
+              <div className="absolute inset-0">
                 <CarScene
                   reduce={!!reduce}
                   active={active}
                   scroll={scroll}
                   wide={wide}
-                  onReady={onReady}
                 />
               </div>
             </Suspense>

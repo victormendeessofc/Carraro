@@ -39,7 +39,9 @@ Precisão sem efeito: sem brilho colorido, sem vidro decorativo, sem texto em gr
    O carro gira devagar, um feixe de luz cruza a lataria a cada 7s e a câmera segue o mouse e a
    rolagem. Texto e botões de serviço à esquerda. Plano B: a foto real do Camaro.
    Modelo: "Mclaren P1" de vecarz (Sketchfab, CC BY 4.0, crédito no rodapé), pintura em
-   laranja #ff5f0f, comprimido com meshopt (12,2 MB para 4,8 MB) em `public/models/carro.glb`.
+   laranja #ff5f0f. Versão web `public/models/carro-v2.glb` (947 KB, de 12,2 MB): sem o interior,
+   vidros escuros tipo insulfilm, texturas WebP 512px e meshopt. Pré-carregado no index.html e em
+   cache permanente (vercel.json): ao trocar o modelo, gerar carro-v3.glb e atualizar os dois.
 2. Fatos: 5.000+ clientes, 6 serviços, segunda a sábado, bairro. Pendente: anos, garantia, prazo.
 3. Serviços: lista tipo ficha técnica, cada linha abre o WhatsApp com aquele serviço.
 4. Sobre: frase grande que se acende com a rolagem + diferenciais em 2x2.
@@ -54,8 +56,10 @@ Precisão sem efeito: sem brilho colorido, sem vidro decorativo, sem texto em gr
 Curvas de `src/index.css`: `--ease-out` (0.23, 1, 0.32, 1) e `--ease-in-out`.
 
 - Entrada única no carregamento: elementos do hero com `data-enter` (subida de 18px); a cena 3D
-  aparece em fade de 1,2s quando o modelo termina de carregar e só então o teto acende.
+  aparece assim que o código 3D chega (o teto acende primeiro) e o carro sobe do piso em 0,9s
+  quando o arquivo dele termina de baixar.
 - A cena só desenha enquanto o hero está na tela (`frameloop` pausado fora dele).
+- O mapa do Google só carrega quando a localização está a ~1 tela de distância.
 - Dois momentos: a frase do "Sobre" (`.lit-word`, guiada pela rolagem) e a galeria (`.reveal`,
   uma vez, em sequência de 110ms).
 - Nenhuma seção surge animada só por entrar na tela.
