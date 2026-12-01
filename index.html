@@ -6,39 +6,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#08090b" />
 
-    <title>Carraro Centro Automotivo | Estética Automotiva de Luxo em BH</title>
+    <title>Carraro Centro Automotivo | Película, PPF e Polimento em BH</title>
     <meta
       name="description"
       content="Película automotiva, PPF, polimento, vitrificação e higienização interna em Belo Horizonte. Nota 5,0 no Google com 72 avaliações. Agende pelo WhatsApp."
     />
-    <link rel="canonical" href="https://www.carraroautomotivo.com.br/" />
+    <!-- Endereço oficial enquanto o domínio próprio não existe. Quando o domínio
+         entrar no ar, trocar aqui, em og:url, og:image e no JSON-LD abaixo. -->
+    <link rel="canonical" href="https://carraro-centro-automotivo.vercel.app/" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="business.business" />
-    <meta property="og:title" content="Carraro Centro Automotivo | Estética Automotiva de Luxo em BH" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://carraro-centro-automotivo.vercel.app/" />
+    <meta property="og:site_name" content="Carraro Centro Automotivo" />
+    <meta property="og:title" content="Carraro Centro Automotivo | Película, PPF e Polimento em BH" />
     <meta
       property="og:description"
       content="Película automotiva, PPF, polimento, vitrificação e higienização interna em Belo Horizonte. Nota 5,0 no Google com 72 avaliações."
     />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:image" content="/og-cover.png" />
-    <!-- foto real da fachada; trocar por um crop 1200x630 dedicado se quiser um enquadramento melhor no compartilhamento -->
+    <meta property="og:image" content="https://carraro-centro-automotivo.vercel.app/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Audiowide&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap"
       rel="stylesheet"
     />
 
-    <!-- LocalBusiness structured data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "AutoRepair",
         "name": "Carraro Centro Automotivo",
-        "image": "/og-cover.png",
+        "image": "https://carraro-centro-automotivo.vercel.app/og-cover.png",
         "telephone": "+5531971195575",
         "priceRange": "$$$",
         "address": {
@@ -49,6 +50,7 @@
           "postalCode": "31515-393",
           "addressCountry": "BR"
         },
+        "areaServed": "Belo Horizonte",
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
@@ -74,31 +76,23 @@
           "ratingValue": "5.0",
           "reviewCount": "72"
         },
-        "url": "https://www.carraroautomotivo.com.br/",
+        "url": "https://carraro-centro-automotivo.vercel.app/",
         "sameAs": ["https://www.instagram.com/carraropolimento"]
       }
     </script>
   </head>
   <body class="bg-graphite-950">
     <!--
-      DIRECTION CONTRACT (seed: carraro-night-atelier-v1)
-      THESIS: night-atelier precision, not the black+gold luxury-detailing cliché.
-      OWN-WORLD: near-black graphite ground; one committed cobalt accent at page scale
-      (headline glow, dividers, hover states); off-white body tinted blue-gray for
-      secondary text; Bodoni Moda display (Didone contrast = specular chrome highlight)
-      + Manrope body + IBM Plex Mono for genuine data (ratings, address, phone).
-      STORY: visitor reads "this shop treats a car like a precision instrument," sees
-      the real 5.0/72 rating as proof, scans services staged like a spec sheet, hits
-      real named testimonials, takes the low-friction WhatsApp path.
-      FIRST VIEWPORT: full-bleed dark hero, left-aligned Didone headline, thin cobalt
-      rule under the key word, floating glass rating pill, dual CTA, radial cobalt
-      glow behind the headline like a showroom spotlight.
-      FORM: brief-pinned direction — palette (black/blue/white) and tone confirmed by
-      the client directly; expands an incomplete brand (name + testimonials + service
-      list exist, logo + photography do not) rather than an open world exploration.
-      FINISH: unreviewed and undocumented is unfinished; this build ends with the
-      finish review, the verdict, DESIGN.md, and every shipping raster carrying its
-      provenance.
+      DIREÇÃO (2026-11-28, revisão site-referencias)
+      Mundo: oficina à noite. Grafite quase preto, o azul-ciano real da logo (#17A5EC)
+      como única cor, usada em botões, dados e num bloco inteiro de fechamento.
+      Tipografia: Unbounded (títulos, larga e arredondada como o letreiro), Manrope
+      (texto), IBM Plex Mono (dados reais), Bodoni Moda itálico em 2 ou 3 palavras.
+      Logotipo provisório em Audiowide até chegar o vetor.
+      Hero: carro 3D (Three.js) num estúdio com o teto hexagonal de LED da oficina, que
+      acende na entrada e se reflete na pintura. Fotos reais: fachada na galeria e o Camaro
+      no fechamento. Momentos: a frase do "Sobre"
+      que se acende com a rolagem. Nenhuma seção surge animada só por entrar na tela.
     -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

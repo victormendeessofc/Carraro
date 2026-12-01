@@ -39,9 +39,10 @@ A 5.0-star / 72-review Google rating with named, dated, specific testimonials is
 
 ## Brand Commitments
 
-- Name: "Carraro Centro Automotivo" / wordmark "CARRARO".
+- Name: "Carraro Centro Automotivo" / wordmark "Carraro" (mixed case, wide rounded letters, as on the shopfront sign and the plate frames).
 - Instagram handle: @carraropolimento (binding, do not alter).
-- Palette (user-specified, binding): black as the base, blue as the accent (used in the brand name / headings), white for body text.
+- Palette (user-specified, binding): black as the base, blue as the accent, white for body text. The blue is the real cyan-blue of the logo, measured from the shopfront photos: #17A5EC (replace with the exact value once the vector logo arrives).
+- The shopfront also advertises "Acessórios" and lamp replacement; not on the site until the client confirms (2026-11-28).
 
 ## Evidence on Hand
 

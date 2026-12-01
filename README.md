@@ -42,24 +42,17 @@ Mudar qualquer coisa nesse arquivo não exige mexer nos componentes.
 
 ## Fotos
 
-As fotos reais da loja já estão em `public/images/`:
+As fotos reais da loja ficam em `public/images/`, em WebP, em dois tamanhos
+(`nome-480.webp` para celular e `nome.webp` no tamanho original):
 
-- `oficina-atelier.png` — usada como fundo do Hero (`src/components/Hero.jsx`).
-- `fachada-bmw.png`, `fachada-audi.png`, `fachada-honda.png` — usadas na
-  seção "Você vê a diferença assim que chega" (`src/components/Gallery.jsx`).
-  A `fachada-bmw.png` também é o `og:image` do site (`public/og-cover.png`,
-  usado quando o link é compartilhado no WhatsApp/redes).
+- `oficina-atelier`: o Camaro sob o teto hexagonal, no hero (`Hero.jsx`).
+- `fachada-bmw`, `fachada-audi`, `fachada-honda`: galeria (`Gallery.jsx`).
+- `public/og-cover.png`: imagem de compartilhamento (foto da fachada).
 
-Pra trocar ou adicionar fotos: coloque o arquivo em `public/images/` e
-aponte o `src` no componente correspondente (`Hero.jsx` ou `Gallery.jsx`).
-
-**Atenção — otimizar antes de publicar:** essas 4 imagens estão como PNG
-direto de captura de tela, sem compressão (juntas passam de 2,5 MB). Isso
-não trava o build, mas pesa o carregamento no celular. Antes de publicar,
-rode-as por um compressor (ex: [squoosh.app](https://squoosh.app) ou
-TinyPNG) e exporte como `.webp` ou JPG otimizado — não tive uma ferramenta
-de conversão de imagem disponível neste ambiente pra fazer isso
-automaticamente.
+Os PNG originais ficam em `fotos-originais/` (fora do que é publicado). Para
+gerar os WebP de fotos novas: coloque o JPG/PNG em `fotos-originais/` e rode
+`node "<Agência>/.claude/skills/site-referencias/scripts/webp-chrome.js" fotos-originais 480,1000 0.82`,
+depois mova os `.webp` para `public/images/`.
 
 ## Scroll suave (Lenis)
 
@@ -71,19 +64,20 @@ usuário tiver "reduzir movimento" ativado no sistema.
 
 ## Onde trocar a logo (ainda é só texto)
 
-A marca hoje é o wordmark tipográfico "CARRARO" (arquivo
-`src/components/Header.jsx` e `src/components/Footer.jsx`, mesma estrutura
-nos dois lugares). Quando houver uma logo em SVG/PNG, é só substituir esse
-bloco de texto por `<img src="/logo.svg" alt="Carraro Centro Automotivo" />`
-nos dois arquivos.
+O logotipo hoje é "Carraro" escrito em Audiowide, a fonte livre mais parecida
+com o letreiro, em `src/components/Logo.jsx` (usado no cabeçalho e no rodapé).
+Quando chegar a logo em SVG, troque o `<span>` desse arquivo por
+`<img src="/logo.svg" alt="Carraro Centro Automotivo" />` e acerte o azul
+`brand` em `tailwind.config.js` com o valor exato do vetor.
 
 ## Estrutura
 
 ```
 src/
-  components/   Header, Hero, About, Gallery, Services, Testimonials, Location, Footer
+  components/   Header, Logo, Hero, Facts, Services, About, Gallery, Testimonials,
+                Location, BookingBand, Footer, FloatingWhatsApp
   data/         content.js — todo o conteúdo editável
-  hooks/        useLenis.js — scroll suave
+  hooks/        useLenis.js (scroll suave), useReveal.js (revelar fotos uma vez)
   App.jsx       monta as seções na ordem
   index.css     Tailwind + tema (seleção de texto, scrollbar, foco)
 ```
@@ -93,12 +87,11 @@ Site é single-page com âncoras (`#inicio`, `#servicos`, `#sobre`,
 
 ## Próximos passos recomendados
 
-1. **Otimizar as fotos** já adicionadas (`public/images/`) — comprimir e
-   exportar em WebP antes de publicar (ver seção "Fotos" acima).
+1. **Fotos de cada serviço** (o Instagram tem; pedir autorização ao cliente).
 2. **Logo em SVG/PNG**, se/quando existir, substituindo o wordmark.
-3. **Domínio próprio** — o `index.html` já está com `og:url` e `canonical`
-   apontando para `https://www.carraroautomotivo.com.br/`; ajustar se o
-   domínio real for outro.
+3. **Domínio próprio**: hoje `canonical`, `og:url`, `sitemap.xml`, `robots.txt` e o
+   JSON-LD apontam para `https://carraro-centro-automotivo.vercel.app/`. Trocar
+   todos quando o domínio existir.
 4. **Deploy** — o projeto é estático após o build (`dist/`), compatível com
    Vercel, Netlify, Cloudflare Pages ou qualquer hosting estático.
 5. **Google Search Console** — depois do deploy, cadastrar o site e enviar o

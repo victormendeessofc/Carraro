@@ -2,109 +2,78 @@
 
 <!-- impeccable:design-schema 1 -->
 
+Revisado em 2026-11-28 (processo site-referencias). Substitui a direção anterior
+("night atelier" com Bodoni e azul-cobalto), que não usava a marca real da Carraro.
+
 ## World
 
-Night-atelier precision. Near-black graphite ground, one committed cobalt-blue
-accent carried at page scale (headline glow, dividers, hover states, icon
-strokes, CTA), off-white body text tinted blue-gray for secondary content.
-Refuses the black+gold "luxury auto-detailing" cliché in favor of an
-instrument-panel register: contrast-driven display serif for headlines,
-clean geometric sans for body, monospace reserved for genuine data (ratings,
-counts, spec-like service tags).
+Oficina à noite, com a marca de verdade. Fundo grafite quase preto, o azul-ciano
+do letreiro da fachada como única cor, fotos reais conduzindo a página (o Camaro
+laranja sob o teto hexagonal de LED, a fachada com os carros dos clientes).
+Precisão sem efeito: sem brilho colorido, sem vidro decorativo, sem texto em gradiente.
 
 ## Palette
 
-- `graphite-950` `#08090b` — page ground.
-- `graphite-900` `#0c0d10`, `graphite-850` `#111318` — panel/section fills.
-- `graphite-800` `#171a20`, `graphite-700` `#22262e` — borders, dividers (used at low opacity, e.g. `border-white/8`).
-- `cobalt-500` `#2e6bff` — primary accent (CTA fill, icon strokes, stars).
-- `cobalt-400` `#5586ff` — accent on dark hover states, headline highlight word.
-- `cobalt-300` `#7fa8ff` / `cobalt-200` `#b3caff` — link hover, glow highlights.
-- `mist-50` `#f5f6f8` / `mist-100` `#e6e9f0` — primary text on dark.
-- `mist-300` `#9ba6bf` / `mist-400` `#7c879e` — secondary text, tinted blue-gray (never plain gray, per contrast rule).
-
-Color strategy: **Committed** — cobalt is not a scattered accent; it owns
-headline emphasis, every primary CTA, every hover state, and the section
-rating iconography.
+- `graphite-950` `#08090b`: fundo da página. `graphite-900` `#0c0d10`: seções alternadas
+  (fatos, galeria, localização). `graphite-850` `#111318`: cartões de avaliação.
+- `brand-500` `#17a5ec`: a cor da logo (medida nos pixels do letreiro). Botões principais,
+  estrelas, botões de serviço marcados e o bloco inteiro de fechamento (`#contato`).
+- `brand-400` `#4dbcf3`: links e destaque de palavra sobre fundo escuro.
+- `mist-50` a `mist-500`: texto, sempre azulado, nunca cinza puro.
 
 ## Typography
 
-- Display: **Bodoni Moda** (`font-display`) — high-contrast Didone, the
-  thick/thin stroke reads as a specular highlight on brushed metal/chrome.
-  Used for all headings (`h1`–`h3`) and the wordmark.
-- Body: **Manrope** (`font-sans`, default body font) — clean geometric sans
-  for paragraphs, nav, buttons.
-- Data: **IBM Plex Mono** (`font-mono`) — reserved for actual measurements:
-  rating value/count, service subtitle tags (INSULFILM, PAINT PROTECTION
-  FILM), postal code. Never used as generic "technical" decoration.
+- Títulos: **Unbounded** 500 a 600 (`font-display`), larga e arredondada como o letreiro.
+  Espaçamento -0,035em.
+- Destaque: **Bodoni Moda** itálico (`font-serif`) em só 3 palavras da página:
+  "investimento." (hero), "chega." (galeria) e "WhatsApp." (fechamento).
+- Texto: **Manrope** (`font-sans`). Dados reais: **IBM Plex Mono** (`font-mono`) para nota,
+  contagem, horário, CEP e telefone.
+- Logotipo provisório: **Audiowide** (`font-wordmark`) em `src/components/Logo.jsx`, até
+  chegar o vetor.
 
-Tracking floor `-0.04em` on display headlines (`tracking-tightest`).
+## Page
 
-## Components
-
-- **Header**: fixed, transparent over the hero, becomes `graphite-950/80` +
-  `backdrop-blur-md` with a hairline border past 24px scroll. Wordmark is a
-  typographic "CARRARO" with the second R in cobalt — a placeholder for a
-  future SVG/image logo swap (see README).
-- **Hero**: full-bleed section with the real atelier photo
-  (`oficina-atelier.png`) as background — right-weighted crop, faded to solid
-  graphite on the left where the headline sits, radial cobalt glow layered
-  on top, a once-only diagonal light-sweep across the headline on mount
-  (signature entrance, not a hover gimmick), a floating glass rating pill
-  (border + `bg-white/[0.04]` + blur), dual CTA (WhatsApp filled / Ver
-  Serviços outlined).
-- **About**: institutional paragraph left, differentiators as a divided list
-  (icon + heading inline, hairline dividers) — deliberately not a card grid,
-  to avoid the generic icon-card-grid template.
-- **Gallery**: real storefront photography (BMW/Audi/Honda at the shop
-  entrance) in the same bento treatment as Services — one featured wide tile
-  plus two smaller ones — reusing the site's established asymmetric-grid
-  language instead of introducing a new uniform photo-grid pattern.
-- **Services**: bento grid (`grid-flow-dense`, mixed `col-span`/`row-span`)
-  — Insulfilm and PPF get larger tiles with a mono subtitle tag; the other
-  four are smaller. Sizes are meaningfully different, not a uniform grid.
-  Hover: border brightens to `cobalt-500/50`, a soft cobalt glow blooms from
-  the corner.
-- **Testimonials**: horizontal snap-scroll row of real, named Google
-  reviews — never a static 3-across grid, since there are 10 real quotes to
-  carry.
-- **Location**: two-panel split — info panel (address, hours, "Como
-  chegar") + embedded Google Maps iframe, desaturated (`grayscale
-  invert-[0.92] contrast-[0.9]`) to match the dark world instead of sitting
-  as a bright white rectangle.
-- **Footer**: three-column contact block, wordmark repeated, copyright.
+1. Hero: carro 3D (Three.js / React Three Fiber, `CarScene.jsx`) num estúdio escuro com o teto
+   hexagonal de LED da oficina, que acende peça por peça na entrada e se reflete na pintura.
+   O carro gira devagar, um feixe de luz cruza a lataria a cada 7s e a câmera segue o mouse e a
+   rolagem. Texto e botões de serviço à esquerda. Plano B: a foto real do Camaro.
+   Modelo: "Mclaren P1" de vecarz (Sketchfab, CC BY 4.0, crédito no rodapé), pintura em
+   laranja #ff5f0f, comprimido com meshopt (12,2 MB para 4,8 MB) em `public/models/carro.glb`.
+2. Fatos: 5.000+ clientes, 6 serviços, segunda a sábado, bairro. Pendente: anos, garantia, prazo.
+3. Serviços: lista tipo ficha técnica, cada linha abre o WhatsApp com aquele serviço.
+4. Sobre: frase grande que se acende com a rolagem + diferenciais em 2x2.
+5. Galeria: trio da fachada revelado por recorte (no celular, carrossel com encaixe).
+6. Avaliações: faixa correndo com os 10 depoimentos reais, botão de pausa.
+7. Localização: endereço, horário e mapa escurecido.
+8. Fechamento: fundo escuro com a foto real do Camaro na metade direita (Q-Refinish, Marque),
+   título em branco e o azul só no botão do WhatsApp.
 
 ## Motion grammar
 
-Exponential ease-out (`[0.16, 1, 0.3, 1]`) throughout. Sections reveal on
-scroll via `whileInView` fade+rise (`y: 20–28px → 0`), once only
-(`viewport={{ once: true }}`), staggered by ~0.06–0.08s within a group. The
-hero headline carries the one authored signature moment (the light-sweep);
-every other section uses the same restrained fade+rise so the hero's moment
-stays memorable instead of being diluted by repetition.
+Curvas de `src/index.css`: `--ease-out` (0.23, 1, 0.32, 1) e `--ease-in-out`.
 
-## Refused (by design, not oversight)
+- Entrada única no carregamento: elementos do hero com `data-enter` (subida de 18px); a cena 3D
+  aparece em fade de 1,2s quando o modelo termina de carregar e só então o teto acende.
+- A cena só desenha enquanto o hero está na tela (`frameloop` pausado fora dele).
+- Dois momentos: a frase do "Sobre" (`.lit-word`, guiada pela rolagem) e a galeria (`.reveal`,
+  uma vez, em sequência de 110ms).
+- Nenhuma seção surge animada só por entrar na tela.
+- Botões e botões de serviço afundam para 0,97 ao pressionar; hovers só com mouse
+  (`@media (hover: hover)`).
+- Movimento reduzido: tudo parado e visível, a faixa de avaliações vira rolagem lateral.
 
-- No kicker/eyebrow label above any heading.
-- No gradient-filled text — emphasis comes from the cobalt color swap on one
-  word/letter, or weight/size, never a text gradient.
-- No hard offset shadows — all shadows carry blur (`shadow-glow`,
-  `shadow-card`).
-- No same-size icon+heading+text card grid as a page-level structure —
-  About uses a divided list; Services uses a bento grid.
-- No section numbers (01/02/03).
+## Refused
 
-## Motion grammar (update)
+- Rótulo acima do título, números de seção, texto em gradiente, brilho colorido.
+- Cartões de serviço vazios esperando foto (viraram linhas de ficha técnica).
+- Botão flutuante do WhatsApp sobre o hero (só aparece depois dele e some no fechamento).
 
-Scroll itself is smoothed via Lenis (`src/hooks/useLenis.js`), exponential
-ease-out, with anchor-link clicks intercepted to scroll with a header-height
-offset instead of a hard jump. Respects `prefers-reduced-motion` (skips
-Lenis entirely, falling back to native jump + `scroll-padding-top`).
+## Known gaps
 
-## Known gaps (ship-blocking before launch, not a build defect)
-
-- Real photography now in place (`public/images/`) but unoptimized —
-  straight PNG screenshots, ~2.5 MB total. Compress/convert to WebP before
-  launch (see README).
-- No image logo yet — wordmark is typographic (now solid cobalt in header
-  and footer), structured for an easy swap.
+- Logo em vetor (SVG) para trocar o logotipo provisório e acertar o azul.
+- Fotos de cada serviço (o Instagram @carraropolimento tem; precisa de autorização).
+- Fotos originais pequenas (até 721px de largura): uma sessão de fotos melhoraria muito o site.
+- Imagem de compartilhamento 1200x630 dedicada (hoje `og-cover.png` é a foto da fachada).
+- IDs de rastreamento (Pixel da Meta, GA4, Google Ads) se houver anúncio.
+- Domínio próprio: trocar canonical, og:url, sitemap e JSON-LD quando existir.

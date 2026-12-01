@@ -1,4 +1,4 @@
-// Conteúdo editável do site. Logo em imagem ainda falta — o ponto de troca
+// Conteúdo editável do site. Logo em imagem ainda falta: o ponto de troca
 // está descrito no README.
 
 export const business = {
@@ -27,6 +27,17 @@ export const whatsappUrl = `https://wa.me/${business.phoneE164}?text=${encodeURI
   business.whatsappMessage,
 )}`
 
+// Monta o link do WhatsApp já com os serviços escolhidos (campo msg de cada serviço).
+export function whatsappFor(names = []) {
+  if (!names.length) return whatsappUrl
+  const list =
+    names.length === 1
+      ? names[0]
+      : `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`
+  const text = `Olá! Gostaria de um orçamento de ${list} na Carraro Centro Automotivo.`
+  return `https://wa.me/${business.phoneE164}?text=${encodeURIComponent(text)}`
+}
+
 export const navLinks = [
   { label: 'Início', href: '#inicio' },
   { label: 'Serviços', href: '#servicos' },
@@ -37,7 +48,7 @@ export const navLinks = [
 ]
 
 // Se o horário mudar, atualize também o JSON-LD (openingHoursSpecification)
-// em index.html — ele é HTML estático e não lê este arquivo.
+// em index.html: ele é HTML estático e não lê este arquivo.
 export const hours = [
   { days: 'Segunda a Quinta', time: '08:00 – 18:00' },
   { days: 'Sexta', time: '08:00 – 18:30' },
@@ -62,7 +73,7 @@ export const differentiators = [
     icon: 'Focus',
     title: 'Atenção aos Detalhes',
     description:
-      'Cada centímetro do carro é tratado como se fosse único — sem atalho, sem pressa.',
+      'Cada centímetro do carro é tratado como se fosse único: sem atalho, sem pressa.',
   },
   {
     icon: 'Building2',
@@ -76,6 +87,8 @@ export const services = [
   {
     icon: 'Layers',
     title: 'Aplicação de Película Automotiva',
+    short: 'Película',
+    msg: 'película automotiva',
     subtitle: 'Insulfilm',
     description:
       'Redução de calor e luminosidade com corte de precisão, sem bolhas e sem sobra nas bordas.',
@@ -83,7 +96,9 @@ export const services = [
   },
   {
     icon: 'ShieldHalf',
-    title: 'PPF — Proteção de Pintura',
+    title: 'PPF: Proteção de Pintura',
+    short: 'PPF',
+    msg: 'PPF',
     subtitle: 'Paint Protection Film',
     description:
       'Película de proteção transparente contra pedras, riscos finos e desgaste do dia a dia.',
@@ -92,26 +107,34 @@ export const services = [
   {
     icon: 'Sparkles',
     title: 'Polimento Automotivo',
+    short: 'Polimento',
+    msg: 'polimento',
     description: 'Remoção de marcas de uso e recuperação do brilho original da pintura.',
   },
   {
     icon: 'Droplets',
     title: 'Vitrificação de Pintura',
+    short: 'Vitrificação',
+    msg: 'vitrificação',
     description: 'Camada de proteção de longa duração que mantém o brilho e facilita a limpeza.',
   },
   {
     icon: 'SprayCan',
     title: 'Higienização Interna',
+    short: 'Higienização',
+    msg: 'higienização interna',
     description: 'Limpeza profunda de bancos, forração e painel, devolvendo o carro ao estado de loja.',
   },
   {
     icon: 'CircleDot',
     title: 'Polimento de Faróis',
+    short: 'Faróis',
+    msg: 'polimento de faróis',
     description: 'Remoção da opacidade amarelada e recuperação da transparência original.',
   },
 ]
 
-// Depoimentos reais extraídos do Google Meu Negócio da Carraro — usar como estão,
+// Depoimentos reais extraídos do Google Meu Negócio da Carraro: usar como estão,
 // sem editar nome, tempo ou essência do texto.
 export const testimonials = [
   {
